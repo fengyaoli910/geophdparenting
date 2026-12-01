@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Compare pregnancy and parenting policies (paid leave, eligibility, childcare and more) at U.S. institutions with geoscience PhD programs.">
+<meta property="og:title" content="Pregnancy &amp; Parenting Policies in Geoscience PhD Programs">
+<meta property="og:description" content="A map and comparison tool for student parents in the geosciences.">
+<meta property="og:url" content="https://geophdparenting.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F4CFAF'/%3E%3Cpath d='M6 44 L22 26 L32 36 L44 20 L58 40 V52 H6Z' fill='%23E0916F'/%3E%3Cpath d='M28 52 C30 44 40 44 38 36' stroke='%235E9AA8' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<title>Geoscience PhD Parent Policies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a field-guide page. River-and-strata banner, then map, list, compare, and methods as one long scroll. */
+:root{
+  --bg:#FFFFFF; --surface:#FBF6F2; --surface-2:#F5ECE4; --line:#EADBD0;
+  --ink:#3A2E28; --ink-2:#6E5F56; --accent:#B4552F; --accent-ink:#FFFFFF; --accent-soft:#F6DCC8;
+  --good:#5F8A62; --mid:#D08A3C; --muted:#A79A90; --river:#5E9AA8;
+  --land:#EFE5DC; --land-hover:#F2C9A9; --land-active:#E6A47C; --land-stroke:#FFFFFF;
+  --shadow:0 1px 2px rgba(58,46,40,.06),0 4px 14px rgba(58,46,40,.07);
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1714; --surface:#26201C; --surface-2:#2F2722; --line:#3E332D;
+  --ink:#F3E9E1; --ink-2:#C4B4A8; --accent:#EB9A74; --accent-ink:#1C1714; --accent-soft:#4A3022;
+  --good:#9CC49D; --mid:#E8AE69; --muted:#8C7F76; --river:#8DBCC7;
+  --land:#352C27; --land-hover:#5A3E2F; --land-active:#7A4E37; --land-stroke:#1C1714;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.3); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#1C1714; --surface:#26201C; --surface-2:#2F2722; --line:#3E332D;
+  --ink:#F3E9E1; --ink-2:#C4B4A8; --accent:#EB9A74; --accent-ink:#1C1714; --accent-soft:#4A3022;
+  --good:#9CC49D; --mid:#E8AE69; --muted:#8C7F76; --river:#8DBCC7;
+  --land:#352C27; --land-hover:#5A3E2F; --land-active:#7A4E37; --land-stroke:#1C1714;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.3); color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12;margin:0;color:var(--ink)}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--river);outline-offset:2px;border-radius:6px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:62ch}
+.btn{font:600 .95rem var(--body);border-radius:999px;padding:.62rem 1.1rem;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:.38rem .8rem;font-size:.85rem}
+.btn.on{background:var(--accent-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+section{padding-block:2.6rem}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.3rem}
+.sec-head p{color:var(--ink-2);max-width:68ch}
+
+/* hero */
+.hero{padding-block:2.4rem 0;display:grid;gap:1.1rem}
+.hero .ctas{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem}
+.banner{display:block;width:100%;height:auto;max-width:100%;margin-top:1.6rem;border-radius:var(--radius);aspect-ratio:1333/330}
+:root[data-theme="dark"] .banner{opacity:.82}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .banner{opacity:.82}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.stat{border-top:2px solid var(--line);padding-top:.6rem}
+.stat b{display:block;font-family:var(--display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:.9rem}
+.note{margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;color:var(--ink-2);font-size:.95rem}
+.note b{color:var(--ink)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* map */
+.map-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+select,input[type=search]{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;min-width:0}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:1rem;align-items:start}
+@media (max-width:760px){.map-grid{grid-template-columns:minmax(0,1fr)}}
+.map-box{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+#map{display:block;width:100%;height:auto;aspect-ratio:975/610;touch-action:none;cursor:grab}
+#map.dragging{cursor:grabbing}
+.state{fill:var(--land);stroke:var(--land-stroke);stroke-width:1;cursor:pointer;transition:fill .15s}
+.state:hover,.state.hl{fill:var(--land-hover)}
+.state.sel{fill:var(--land-active)}
+.state.dim{opacity:.55}
+.pin{cursor:pointer;stroke:var(--bg)}
+.pin.long{fill:var(--good)} .pin.short{fill:var(--mid)} .pin.unclear{fill:var(--muted)}
+.pin.none{fill:var(--bg);stroke:var(--ink-2)}
+.pin.active{stroke:var(--ink)}
+.inset{fill:var(--bg);stroke:var(--line)}
+.inset-label{fill:var(--ink-2);font:600 11px var(--body)}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;padding-right:env(safe-area-inset-right,0px)}
+.zoom button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem var(--body);cursor:pointer;box-shadow:var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;padding:.7rem 1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+.lg-long{background:var(--good)} .lg-short{background:var(--mid)} .lg-unclear{background:var(--muted)} .lg-none{border:1.5px solid var(--ink-2)}
+#tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.6rem .75rem;font-size:.85rem;max-width:260px;z-index:5}
+#tip h4{margin:0 0 .25rem;font:700 .95rem var(--body)}
+#tip .n{font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#card{position:absolute;left:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;z-index:6;display:grid;gap:.55rem}
+#card .x{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--ink-2);font-size:1.3rem;cursor:pointer;line-height:1;padding:4px}
+#card .meta{color:var(--ink-2);font-size:.88rem}
+#card .facts{font-size:.88rem;display:grid;gap:.2rem}
+#card .facts b{color:var(--ink)}
+#card .acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tiles .lab{grid-column:1/-1;font-size:.78rem;color:var(--ink-2);font-weight:600}
+.tile{font:700 .85rem var(--body);padding:.5rem 0;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tile:hover,.tile.sel{background:var(--land-hover)}
+.tile .c{display:block;font-weight:500;font-size:.72rem;color:var(--ink-2)}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.state-sum{margin-top:.9rem;font-size:.95rem;color:var(--ink-2)}
+.state-sum b{color:var(--ink)}
+
+/* list */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.9rem}
+.filters input{flex:1 1 220px}
+.count{font-size:.9rem;color:var(--ink-2);margin-bottom:.6rem}
+.list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;padding:1rem 1.1rem;border-top:1px solid var(--line);background:var(--bg)}
+.row:first-child{border-top:0}
+.row.flash{background:var(--surface)}
+.row .nm{font-weight:700;font-size:1.05rem}
+.row .meta{color:var(--ink-2);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin-top:.2rem}
+.pill{font-size:.78rem;font-weight:600;border-radius:999px;padding:.12rem .55rem;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem}
+.pill .dot{width:8px;height:8px;border-radius:50%}
+.pill.drafted{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.row .acts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.row .lnk{font-size:.9rem;font-weight:600}
+.row .lnk.off{color:var(--ink-2);font-weight:400;font-style:italic}
+.details{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem}
+.fact{background:var(--surface);border-radius:10px;padding:.6rem .75rem;font-size:.9rem}
+.fact span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.15rem}
+.fact.nc{color:var(--ink-2);font-style:italic}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.row .acts{justify-content:flex-start}}
+
+/* compare */
+.cmp-pick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:.3rem .4rem .3rem .8rem;font-size:.9rem;font-weight:600}
+.chip button{border:0;background:transparent;color:var(--ink-2);cursor:pointer;font-size:1.05rem;line-height:1;padding:2px 6px;border-radius:50%}
+.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem .9rem;border-top:1px solid var(--line)}
+thead th{border-top:0;background:var(--surface);font-family:var(--display);font-size:1.05rem}
+tbody th{width:170px;color:var(--ink-2);font-weight:600;font-size:.85rem}
+tr.diff td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+tr.diff th::after{content:" ≠";color:var(--accent);font-weight:700}
+td.nc{color:var(--ink-2);font-style:italic}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:1.4rem;color:var(--ink-2)}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--bg);padding-block:.7rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+.tray .wrap{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tray .btn{border-color:var(--bg);color:var(--ink);background:var(--bg)}
+
+/* categories + about */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.cat{border-top:2px solid var(--accent);padding-top:.7rem;display:grid;gap:.3rem}
+.cat p{color:var(--ink-2);font-size:.95rem}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.6rem}
+.about p{color:var(--ink-2);max-width:62ch}
+.about p+p{margin-top:.7rem}
+.mail{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+.mail code{font:600 .95rem var(--body);background:var(--surface);padding:.35rem .6rem;border-radius:8px;user-select:all;color:var(--ink)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.person{display:grid;grid-template-columns:52px minmax(0,1fr);gap:.8rem;align-items:start;background:var(--surface);border-radius:var(--radius);padding:1rem}
+.person .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--display);background:var(--accent-soft);color:var(--ink)}
+.person.lead .av{background:var(--accent);color:var(--accent-ink)}
+.person h3{font-size:1.1rem}
+.person .role{font-size:.85rem;font-weight:600;color:var(--accent);margin-top:.1rem}
+.person p{font-size:.9rem;color:var(--ink-2);margin-top:.35rem}
+.person p a{font-weight:600}
+.person p+p{margin-top:.2rem}
+.team-group{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:1.4rem 0 .7rem}
+.team-group:first-of-type{margin-top:0}
+footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--ink-2);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div class="eyebrow">Beta · Last updated November 30, 2026</div>
+  <h1>Pregnancy &amp; Parenting Policies in Geoscience PhD Programs</h1>
+  <p class="lede">See what support exists for pregnant and parenting students at U.S. geoscience PhD programs: paid leave, who qualifies, childcare and more, with a source link for every entry.</p>
+  <div class="ctas"><a class="btn primary" href="#map-section">Explore the map</a><a class="btn" href="#compare">Compare programs</a><a class="btn" href="#team">Our team</a></div>
+  <svg class="banner" viewBox="0 420 1333 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of mountains, rock layers and a winding river">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9F4"/><stop offset="1" stop-color="#FBE1CF"/></linearGradient></defs>
+<rect width="1333" height="750" fill="url(#sky)"/>
+<circle cx="1010" cy="230" r="175" fill="#F6C39C" opacity="0.25"/>
+<circle cx="1010" cy="230" r="125" fill="#F6C39C"/>
+<path d="M700,120 q9,-9 18,0 q9,-9 18,0" stroke="#B9907A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M735,100 q7,-7 14,0 q7,-7 14,0" stroke="#B9907A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M760,135 q6,-6 12,0 q6,-6 12,0" stroke="#B9907A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M0,560 C200,540 420,520 560,470 L760,330 L880,412 L1040,250 L1180,360 L1333,300 V750 H0Z" fill="#E8D2C2"/>
+<path d="M1040,250 L1078,285 L1058,282 L1040,298 L1022,282 L1004,286Z" fill="#FFFFFF" opacity="0.85"/>
+<path d="M760,330 L790,355 L773,353 L760,366 L746,353 L731,356Z" fill="#FFFFFF" opacity="0.85"/>
+<path d="M0,600 C250,580 500,560 700,520 C900,480 1100,470 1333,480 V750H0Z" fill="#F4CFAF"/>
+<path d="M0,650 C260,630 520,620 760,585 C980,555 1180,560 1333,565 V750H0Z" fill="#E0916F"/>
+<path d="M0,700 C300,680 600,690 850,650 C1050,620 1220,625 1333,630 V750H0Z" fill="#9DB59A"/>
+<path d="M0,742 C350,727 700,737 980,702 C1150,682 1270,692 1333,692 V750H0Z" fill="#6B4F42"/>
+<path d="M878.1,411.4 L876.7,415.8 L875.7,420.1 L875.0,424.4 L874.7,428.6 L874.7,432.7 L875.1,436.7 L875.7,440.7 L876.5,444.6 L877.6,448.4 L878.9,452.1 L880.4,455.7 L882.1,459.3 L883.8,462.8 L885.7,466.3 L887.6,469.7 L889.6,473.0 L891.7,476.3 L893.7,479.5 L895.7,482.7 L897.7,485.8 L899.5,488.9 L901.3,491.9 L903.0,494.9 L904.5,497.8 L905.9,500.7 L907.0,503.5 L908.0,506.2 L908.7,508.9 L909.2,511.5 L909.4,514.0 L909.4,516.5 L909.1,518.9 L908.6,521.2 L907.8,523.6 L906.7,526.0 L905.2,528.5 L903.4,531.1 L901.1,533.8 L898.3,536.6 L895.1,539.6 L891.4,542.5 L887.5,545.4 L883.5,548.2 L879.4,550.9 L875.2,553.5 L870.9,556.1 L866.6,558.5 L862.2,560.9 L857.7,563.2 L853.2,565.4 L848.7,567.6 L844.2,569.8 L839.7,571.9 L835.3,574.0 L830.8,576.0 L826.5,578.1 L822.1,580.1 L817.9,582.2 L813.7,584.3 L809.7,586.3 L805.7,588.5 L801.9,590.7 L798.1,592.9 L794.6,595.2 L791.1,597.7 L787.8,600.3 L784.7,603.0 L781.8,606.0 L779.1,609.2 L776.7,612.6 L774.6,616.3 L772.9,620.4 L771.6,624.7 L770.9,629.2 L770.7,633.8 L771.1,638.5 L772.0,643.2 L773.4,648.0 L775.4,652.7 L777.4,656.8 L778.9,659.8 L779.5,661.9 L779.7,663.6 L779.7,665.0 L779.5,666.1 L779.1,667.2 L778.6,668.4 L777.8,669.7 L776.7,671.2 L775.2,672.9 L773.4,674.8 L771.2,676.8 L768.7,678.8 L765.7,681.0 L762.5,683.2 L758.9,685.5 L755.1,687.8 L751.0,690.2 L746.7,692.6 L742.2,695.0 L737.5,697.5 L732.6,700.0 L727.6,702.6 L722.5,705.2 L717.3,707.9 L712.0,710.6 L706.7,713.4 L701.4,716.3 L696.0,719.3 L690.7,722.4 L685.4,725.6 L680.1,728.9 L674.9,732.4 L669.8,736.0 L664.8,739.8 L659.9,743.8 L655.2,748.0 L650.6,752.4 L646.3,757.1 L642.6,761.5 L677.4,788.5 L680.0,784.8 L682.5,781.6 L685.3,778.4 L688.4,775.2 L691.8,772.0 L695.4,768.8 L699.3,765.6 L703.4,762.4 L707.7,759.3 L712.1,756.2 L716.7,753.1 L721.4,750.1 L726.2,747.1 L731.0,744.1 L735.9,741.1 L740.9,738.1 L745.8,735.1 L750.7,732.2 L755.5,729.2 L760.3,726.3 L765.0,723.3 L769.6,720.2 L774.1,717.2 L778.5,714.0 L782.7,710.8 L786.7,707.5 L790.6,704.1 L794.2,700.6 L797.6,696.8 L800.7,692.9 L803.5,688.6 L805.9,684.1 L807.8,679.3 L809.2,674.2 L809.8,668.8 L809.7,663.4 L808.9,658.0 L807.3,652.7 L805.1,647.6 L802.6,643.2 L800.6,640.0 L799.3,637.6 L798.4,635.6 L797.8,633.7 L797.4,632.2 L797.2,630.7 L797.2,629.4 L797.4,628.0 L797.7,626.6 L798.3,625.0 L799.2,623.4 L800.4,621.6 L801.8,619.7 L803.6,617.7 L805.8,615.6 L808.2,613.6 L810.8,611.4 L813.8,609.3 L817.0,607.1 L820.3,604.9 L823.9,602.7 L827.7,600.5 L831.6,598.2 L835.6,595.9 L839.8,593.6 L844.0,591.2 L848.4,588.8 L852.8,586.4 L857.3,583.9 L861.8,581.3 L866.3,578.6 L870.8,575.9 L875.3,573.1 L879.7,570.2 L884.1,567.2 L888.5,564.1 L892.8,560.9 L896.9,557.6 L901.0,554.1 L904.9,550.4 L908.6,546.7 L911.9,542.9 L914.6,539.1 L916.9,535.3 L918.7,531.4 L920.0,527.6 L920.8,523.8 L921.3,520.1 L921.3,516.4 L920.9,512.8 L920.2,509.3 L919.2,505.9 L918.0,502.6 L916.5,499.3 L914.9,496.2 L913.1,493.1 L911.2,490.0 L909.1,487.0 L907.0,484.0 L904.8,481.0 L902.6,477.9 L900.4,474.9 L898.2,471.9 L896.0,468.8 L893.8,465.8 L891.7,462.6 L889.7,459.5 L887.8,456.3 L886.1,453.1 L884.5,449.8 L883.1,446.4 L881.9,443.0 L880.9,439.5 L880.1,436.0 L879.6,432.4 L879.4,428.6 L879.5,424.8 L879.9,420.9 L880.7,416.8 L881.9,412.6Z" fill="#8DBCC7"/><path d="M904.1,529.9 q7,-5 14,0" stroke="#E3F1F3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M808.0,593.6 q7,-5 14,0" stroke="#E3F1F3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M787.7,662.2 q7,-5 14,0" stroke="#E3F1F3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M719.6,722.5 q7,-5 14,0" stroke="#E3F1F3" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+  <div class="stats">
+    <div class="stat"><b id="st-inst">147</b><span>institutions on the map</span></div>
+    <div class="stat"><b id="st-draft">20</b><span>with policies drafted from source</span></div>
+    <div class="stat"><b id="st-ver">0</b><span>verified by our team so far</span></div>
+    <div class="stat"><b>6</b><span>policy categories per institution</span></div>
+  </div>
+  <p class="note"><b>Beta status.</b> Policies for 20 institutions have been drafted from their official pages and are waiting for team verification. All other institutions read <i>Not collected yet</i>. Nothing is estimated or copied from a similar school. Where a policy can't be found, the entry will say <i>Not stated</i>.</p>
+</header>
+
+<main>
+<section id="map-section" class="wrap">
+  <div class="sec-head"><h2>Explore the map</h2><p>Hover over a state for a summary, or click it to zoom in and list its institutions. Click a pin for that institution's policies.</p></div>
+  <div class="map-tools">
+    <label for="state-sel" class="eyebrow" style="color:var(--ink-2)">State</label>
+    <select id="state-sel"><option value="">All states</option></select>
+    <button class="btn small" id="reset">Reset map</button>
+  </div>
+  <div class="map-grid">
+    <div class="map-box">
+      <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of U.S. institutions with geoscience PhD programs">
+        <g id="states"></g>
+        <g id="pr-inset"><rect class="inset" x="830" y="552" width="132" height="50" rx="8"/><text class="inset-label" x="842" y="572">Puerto Rico</text></g>
+        <g id="pins"></g>
+      </svg>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+      <div id="tip" hidden></div>
+      <div id="card" hidden></div>
+      <div class="legend">
+        <span><i class="lg-long"></i>12+ weeks or a full term of paid leave</span>
+        <span><i class="lg-short"></i>6–8 weeks</span>
+        <span><i class="lg-unclear"></i>Unclear or no university-wide policy</span>
+        <span><i class="lg-none"></i>Not collected yet</span>
+      </div>
+    </div>
+    <div class="tiles" id="tiles"><span class="lab">Small states &amp; territories</span></div>
+  </div>
+  <p class="state-sum" id="state-sum"></p>
+</section>
+
+<section id="list-section" class="wrap">
+  <div class="sec-head"><h2>All institutions</h2><p>Each entry links to its policy source and shows when it was last verified. Add up to four institutions to the comparison.</p></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search by name or city" aria-label="Search institutions">
+    <select id="state-filter" aria-label="Filter by state"><option value="">All states</option></select>
+    <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option value="drafted">Drafted from source</option><option value="none">Not collected yet</option></select>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center"><p class="count" id="count" style="margin:0"></p><a class="btn small" href="data/geophdparenting-policies.csv" download>Download data (CSV)</a></div>
+  <div style="height:.6rem"></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="compare" class="wrap">
+  <div class="sec-head"><h2>Compare programs</h2><p>Line up to four institutions across the same six policy questions. Rows that differ are marked ≠.</p></div>
+  <div class="cmp-pick">
+    <select id="cmp-add" aria-label="Add an institution to compare"><option value="">Add an institution…</option></select>
+    <span id="chips" style="display:contents"></span>
+  </div>
+  <div id="cmp-out"></div>
+</section>
+
+<section id="categories" class="wrap">
+  <div class="sec-head"><h2>What we track</h2><p>The same six questions for every institution.</p></div>
+  <div class="cats">
+    <div class="cat"><h3>Paid leave</h3><p>How many weeks of paid leave or continued stipend a birth parent gets.</p></div>
+    <div class="cat"><h3>Who's eligible</h3><p>Whether leave covers all PhD students or only TAs, RAs, fellowship holders or union members.</p></div>
+    <div class="cat"><h3>Academic clock</h3><p>Extensions to exams, milestones and time-to-degree limits.</p></div>
+    <div class="cat"><h3>Childcare</h3><p>Subsidies for graduate students, their annual amount, and campus childcare.</p></div>
+    <div class="cat"><h3>Lactation space</h3><p>Dedicated lactation rooms on campus or in the department building.</p></div>
+    <div class="cat"><h3>Fieldwork &amp; lab</h3><p>Written accommodations for field seasons and lab work during pregnancy and after birth.</p></div>
+  </div>
+</section>
+
+<section id="team" class="wrap">
+  <div class="sec-head"><h2>Our team</h2><p>The people collecting, checking and maintaining these policy entries.</p></div>
+  <div class="team-group">Project lead</div>
+  <div class="team">
+    <div class="person lead"><div class="av" aria-hidden="true">FL</div><div><h3>Fengyao Li</h3><div class="role">Project lead</div><p>PhD Candidate, Earth &amp; Environmental Sciences, Boston College</p></div></div>
+  </div>
+  <div class="team-group">Collaborators</div>
+  <div class="team">
+    <div class="person"><div class="av" aria-hidden="true">SH</div><div><h3>Summer Sherburne Hawkins</h3><div class="role">Collaborator</div><p>Professor, Boston College School of Social Work</p></div></div>
+    <div class="person"><div class="av" aria-hidden="true">NS</div><div><h3>Noah Snyder</h3><div class="role">Collaborator</div><p>Professor, Earth &amp; Environmental Sciences, Boston College</p></div></div>
+    <div class="person"><div class="av" aria-hidden="true">NY</div><div><h3>Nan Yang</h3><div class="role">Collaborator</div></div></div>
+    <div class="person"><div class="av" aria-hidden="true">BL</div><div><h3>Bridget Livers</h3><div class="role">Collaborator</div><p>Postdoctoral Researcher, Earth &amp; Environmental Sciences, Boston College</p></div></div>
+  </div>
+  <div class="team-group">Policy verification</div>
+  <div class="team">
+    <div class="person"><div class="av" aria-hidden="true">BH</div><div><h3>Bohsuen Ho</h3><div class="role">Student verifier</div><p>Checks each policy entry against its official source.</p></div></div>
+    <div class="person"><div class="av" aria-hidden="true">KV</div><div><h3>Kaitlin Van Houghton</h3><div class="role">Student verifier</div><p>Checks each policy entry against its official source.</p></div></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="sec-head"><h2>About &amp; methods</h2></div>
+  <div class="about">
+    <div>
+      <p>This project collects the written pregnancy and parenting policies of U.S. institutions with geoscience PhD programs, including geology, earth sciences, geophysics, oceanography and atmospheric sciences. Policies are listed by institution, because most are set university-wide.</p>
+      <p>Each entry is drafted from the institution's own published policy pages, then checked by two student verifiers. Every value carries its source link and a <b>Last verified</b> date. Policies change, so please confirm details with the program before making decisions.</p>
+    </div>
+    <div>
+      <p>This site contains public policy information only. It is separate from any research study and holds no participant data.</p>
+      <p>Spot something wrong or out of date? Email the project lead:</p>
+      <div class="mail"><code id="mail">lidcc@bc.edu</code><button class="btn small" id="copy">Copy</button></div>
+      <p style="margin-top:.9rem">Meet the people behind the project in <a href="#team">Our team</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">Map: U.S. Census Bureau boundaries via us-atlas. Policy information as written on official institution pages; not legal advice.</footer>
+<div class="tray" id="tray" hidden><div class="wrap"><span id="tray-txt"></span><a class="btn small" href="#compare">Compare now</a></div></div>
+
+<script>
+(async function(){
+const ABBR={"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY","Puerto Rico":"PR"};
+const SMALL=["New Hampshire","Vermont","Massachusetts","Rhode Island","Connecticut","New Jersey","Delaware","Maryland","District of Columbia","Puerto Rico"];
+const NC="Not collected yet";
+const LEAVE={long:"12+ weeks or a full term",short:"6–8 weeks",unclear:"Unclear or no university-wide policy"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+let geo;
+try{ geo=await (await fetch("geo.json")).json(); }catch(e){ $("map-section").insertAdjacentHTML("beforeend",'<p class="empty">The map data could not load. Reload the page to try again.</p>'); return; }
+const inst=geo.inst.map((d,i)=>({...d,id:i}));
+inst.forEach(d=>{ if(d.x==null){d.x=896;d.y=584;} });
+const byState={}; inst.forEach(d=>(byState[d.state]=byState[d.state]||[]).push(d));
+const fields=d=>{
+  const dr=d.status==="drafted";
+  return [
+    ["Paid leave", dr?d.leave:NC],
+    ["Who's eligible", dr?d.elig:NC],
+    ["Academic clock", dr?d.clock:NC],
+    ["Childcare", dr?d.childcare:NC],
+    ["Lactation space", NC],
+    ["Fieldwork & lab", NC],
+  ];
+};
+const verified=()=>"Not verified yet";
+
+/* ---------- map ---------- */
+const svg=$("map"), gStates=$("states"), gPins=$("pins");
+const statePaths={};
+geo.states.forEach(s=>{
+  const p=document.createElementNS(NS,"path");
+  p.setAttribute("d",s.d); p.setAttribute("class","state"); p.dataset.name=s.name;
+  p.setAttribute("tabindex","0"); p.setAttribute("role","button"); p.setAttribute("aria-label",s.name);
+  gStates.appendChild(p); statePaths[s.name]=p;
+});
+const pinEls={};
+inst.slice().sort((a,b)=>(a.status==="drafted")-(b.status==="drafted")).forEach(d=>{
+  const c=document.createElementNS(NS,"circle");
+  c.setAttribute("cx",d.x); c.setAttribute("cy",d.y);
+  c.setAttribute("class","pin "+(d.status==="drafted"?d.tier:"none"));
+  c.dataset.id=d.id; c.setAttribute("tabindex","0"); c.setAttribute("role","button"); c.setAttribute("aria-label",d.name);
+  gPins.appendChild(c); pinEls[d.id]=c;
+});
+const FULL={x:0,y:0,w:975,h:610}; let vb={...FULL};
+function applyVB(){
+  svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const k=vb.w/975;
+  Object.values(pinEls).forEach(c=>{c.setAttribute("r",5.5*Math.max(k,.22)); c.style.strokeWidth=1.4*Math.max(k,.22);});
+  gStates.querySelectorAll(".state").forEach(p=>p.style.strokeWidth=Math.max(k,.2));
+}
+let anim=null;
+function animateTo(t){
+  const from={...vb}, t0=performance.now(), dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:420;
+  cancelAnimationFrame(anim);
+  const step=now=>{const u=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-u,3);
+    vb={x:from.x+(t.x-from.x)*e,y:from.y+(t.y-from.y)*e,w:from.w+(t.w-from.w)*e,h:from.h+(t.h-from.h)*e}; applyVB();
+    if(u<1)anim=requestAnimationFrame(step);};
+  anim=requestAnimationFrame(step);
+}
+function fitBox(b,pad=.18){
+  let w=b.width*(1+pad*2), h=b.height*(1+pad*2);
+  const r=975/610; if(w/h>r) h=w/r; else w=h*r;
+  w=Math.max(w,140); h=w/r;
+  return {x:b.x+b.width/2-w/2,y:b.y+b.height/2-h/2,w,h};
+}
+function zoomBy(f){const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,w=Math.min(975,Math.max(90,vb.w*f)),h=w*610/975; animateTo({x:cx-w/2,y:cy-h/2,w,h});}
+$("zin").onclick=()=>zoomBy(.6); $("zout").onclick=()=>zoomBy(1/.6);
+// drag to pan
+let drag=null;
+svg.addEventListener("pointerdown",e=>{ if(vb.w>=975) return; drag={x:e.clientX,y:e.clientY,vb:{...vb},moved:false}; });
+window.addEventListener("pointermove",e=>{ if(!drag) return; const s=vb.w/svg.clientWidth; const dx=(e.clientX-drag.x)*s, dy=(e.clientY-drag.y)*s;
+  if(Math.abs(dx)+Math.abs(dy)>3){drag.moved=true; svg.classList.add("dragging");}
+  vb={...vb,x:drag.vb.x-dx,y:drag.vb.y-dy}; applyVB(); });
+window.addEventListener("pointerup",()=>{ if(drag&&drag.moved){svg.dataset.justDragged="1"; setTimeout(()=>delete svg.dataset.justDragged,50);} drag=null; svg.classList.remove("dragging"); });
+
+// tooltip
+const tip=$("tip"), box=svg.parentElement;
+function showTip(html,e){ tip.innerHTML=html; tip.hidden=false; const r=box.getBoundingClientRect(); let x=e.clientX-r.left+14, y=e.clientY-r.top+14;
+  if(x+tip.offsetWidth>r.width-8) x=e.clientX-r.left-tip.offsetWidth-14; if(y+tip.offsetHeight>r.height-8) y=e.clientY-r.top-tip.offsetHeight-14;
+  tip.style.left=Math.max(6,x)+"px"; tip.style.top=Math.max(6,y)+"px"; }
+const hideTip=()=>tip.hidden=true;
+function stateTip(name){
+  const L=byState[name]||[], dr=L.filter(d=>d.status==="drafted").length;
+  const names=L.slice(0,4).map(d=>"<li>"+esc(d.name)+"</li>").join("")+(L.length>4?`<li>+ ${L.length-4} more</li>`:"");
+  return `<h4>${esc(name)}</h4><div><span class="n">${L.length}</span> institution${L.length===1?"":"s"} · ${dr} drafted</div>${L.length?`<ul style="margin:.3rem 0 0;padding-left:1.1rem">${names}</ul>`:""}<div style="margin-top:.35rem;color:var(--ink-2)">Click to zoom in</div>`;
+}
+function pinTip(d){ return `<h4>${esc(d.name)}</h4><div style="color:var(--ink-2)">${esc(d.city)}, ${ABBR[d.state]||""}</div><div style="margin-top:.25rem">${d.status==="drafted"?"Paid leave: "+esc(LEAVE[d.tier]):NC}</div>`; }
+gStates.addEventListener("pointermove",e=>{ if(drag&&drag.moved) return; const n=e.target.dataset.name; if(n) showTip(stateTip(n),e); });
+gStates.addEventListener("pointerleave",hideTip);
+gPins.addEventListener("pointermove",e=>{ const id=e.target.dataset.id; if(id!=null) showTip(pinTip(inst[id]),e); });
+gPins.addEventListener("pointerleave",hideTip);
+gStates.addEventListener("click",e=>{ if(svg.dataset.justDragged) return; const n=e.target.dataset.name; if(n) selectState(n,true); });
+gStates.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.dataset.name){e.preventDefault(); selectState(e.target.dataset.name,true);} });
+gPins.addEventListener("click",e=>{ if(svg.dataset.justDragged) return; const id=e.target.dataset.id; if(id!=null){ e.stopPropagation(); openCard(inst[id]); } });
+gPins.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id!=null){e.preventDefault(); openCard(inst[e.target.dataset.id]);} });
+
+// card
+const card=$("card"); let activePin=null;
+function openCard(d){
+  hideTip();
+  if(activePin) activePin.classList.remove("active"); activePin=pinEls[d.id]; activePin.classList.add("active");
+  const f=fields(d).slice(0,4).map(([k,v])=>`<div><b>${esc(k)}:</b> ${v===NC?"<i>"+NC+"</i>":esc(v)}</div>`).join("");
+  card.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(d.name)}</h3>
+   <div class="meta">${esc(d.city)}, ${esc(d.state)} · Last verified: ${verified()}${d.check?" · PhD program to be confirmed":""}</div>
+   <div class="facts">${f}</div>
+   <div class="acts">${d.source?`<a class="btn small primary" href="${esc(d.source)}" target="_blank" rel="noopener">Policies &amp; resources ↗</a>`:`<span class="meta"><i>Policies &amp; resources: ${NC}</i></span>`}
+   <button class="btn small cmp-btn" data-id="${d.id}"></button>
+   <button class="btn small" data-goto="${d.id}">Show in list</button></div>`;
+  card.hidden=false; syncCmpButtons();
+  card.querySelector(".x").onclick=()=>{card.hidden=true; activePin&&activePin.classList.remove("active");};
+  card.querySelector("[data-goto]").onclick=()=>gotoRow(d.id);
+}
+
+// states select + tiles
+const stateNames=Object.keys(byState).sort();
+const allStates=Object.keys(ABBR).filter(s=>s!=="District of Columbia"||byState[s]).sort();
+for(const sel of [$("state-sel"),$("state-filter")]) stateNames.forEach(s=>sel.insertAdjacentHTML("beforeend",`<option>${esc(s)}</option>`));
+SMALL.forEach(s=>{ const n=(byState[s]||[]).length; const b=document.createElement("button"); b.className="tile"; b.dataset.state=s;
+  b.innerHTML=`${ABBR[s]}<span class="c">${n}</span>`; b.title=s; b.onclick=()=>selectState(s,true); $("tiles").appendChild(b); });
+let curState="";
+function selectState(name,zoom){
+  curState=name; card.hidden=true; if(activePin) activePin.classList.remove("active");
+  $("state-sel").value=name; $("state-filter").value=name;
+  Object.entries(statePaths).forEach(([n,p])=>{p.classList.toggle("sel",n===name); p.classList.toggle("dim",!!name&&n!==name);});
+  document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("sel",t.dataset.state===name));
+  if(!name){ animateTo(FULL); $("state-sum").innerHTML=""; renderList(); return; }
+  if(zoom){ if(statePaths[name]) animateTo(fitBox(statePaths[name].getBBox())); else if(name==="Puerto Rico") animateTo(fitBox({x:830,y:552,width:132,height:50},.5)); }
+  const L=byState[name]||[], dr=L.filter(d=>d.status==="drafted");
+  $("state-sum").innerHTML=L.length?`<b>${esc(name)}</b>: ${L.length} institution${L.length>1?"s":""} with geoscience PhD programs, ${dr.length} with policies drafted. <a href="#list-section">See the list ↓</a>`:`<b>${esc(name)}</b>: no institutions on our list yet.`;
+  renderList();
+}
+$("state-sel").onchange=e=>selectState(e.target.value,true);
+$("reset").onclick=()=>{ card.hidden=true; selectState("",true); };
+
+/* ---------- list ---------- */
+const open=new Set();
+function rowHTML(d){
+  const dr=d.status==="drafted";
+  const pill=dr?`<span class="pill drafted"><span class="dot" style="background:var(--${d.tier==="long"?"good":d.tier==="short"?"mid":"muted"})"></span>Drafted · ${esc(LEAVE[d.tier])}</span>`:`<span class="pill">${NC}</span>`;
+  const det=open.has(d.id)?`<div class="details">${fields(d).map(([k,v])=>`<div class="fact${v===NC?" nc":""}"><span>${esc(k)}</span>${esc(v)}</div>`).join("")}${d.policyName?`<div class="fact"><span>Policy</span>${esc(d.policyName)}</div>`:""}</div>`:"";
+  return `<div class="row" id="row-${d.id}"><div style="min-width:0"><div class="nm">${esc(d.name)}</div>
+   <div class="meta">${esc(d.city)}, ${esc(d.state)} ${pill}<span class="pill">Last verified: ${verified()}</span>${d.check?'<span class="pill">PhD program to be confirmed</span>':""}</div></div>
+   <div class="acts">${d.source?`<a class="lnk" href="${esc(d.source)}" target="_blank" rel="noopener">Policies &amp; resources ↗</a>`:`<span class="lnk off">Policies: ${NC}</span>`}
+   <button class="btn small" data-toggle="${d.id}" aria-expanded="${open.has(d.id)}">${open.has(d.id)?"Hide":"Details"}</button>
+   <button class="btn small cmp-btn" data-id="${d.id}"></button></div>${det}</div>`;
+}
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(), st=$("state-filter").value, ss=$("status-filter").value;
+  return inst.filter(d=>(!q||(d.name+" "+d.city).toLowerCase().includes(q))&&(!st||d.state===st)&&(!ss||d.status===ss))
+    .sort((a,b)=>(a.status!==b.status?(a.status==="drafted"?-1:1):0)||a.name.localeCompare(b.name));
+}
+function renderList(){
+  const L=filtered();
+  $("count").textContent=`Showing ${L.length} of ${inst.length} institutions`;
+  $("list").innerHTML=L.length?L.map(rowHTML).join(""):`<div class="row"><div>No institutions match. Try a different name or clear the filters.</div></div>`;
+  syncCmpButtons();
+}
+$("q").oninput=renderList; $("status-filter").onchange=renderList;
+$("state-filter").onchange=e=>selectState(e.target.value,true);
+$("list").addEventListener("click",e=>{ const t=e.target.closest("[data-toggle]"); if(t){ const id=+t.dataset.toggle; open.has(id)?open.delete(id):open.add(id); renderList(); }});
+function gotoRow(id){
+  const d=inst[id]; $("q").value=""; $("status-filter").value=""; if(curState!==d.state) selectState(d.state,false); open.add(id); renderList();
+  const r=$("row-"+id); if(r){ r.scrollIntoView({behavior:"smooth",block:"center"}); r.classList.add("flash"); setTimeout(()=>r.classList.remove("flash"),1600); }
+}
+
+/* ---------- compare ---------- */
+let touched=false; let cmp=[]; try{ cmp=JSON.parse(localStorage.getItem("cmp")||"[]").filter(i=>inst[i]).slice(0,4);}catch(e){}
+if(!cmp.length) cmp=inst.filter(d=>["Yale University","University of Colorado Boulder"].includes(d.name)).map(d=>d.id);
+const save=()=>{ try{localStorage.setItem("cmp",JSON.stringify(cmp));}catch(e){} };
+inst.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(d=>$("cmp-add").insertAdjacentHTML("beforeend",`<option value="${d.id}">${esc(d.name)}</option>`));
+function toggleCmp(id){ touched=true; const i=cmp.indexOf(id); if(i>=0) cmp.splice(i,1); else if(cmp.length<4) cmp.push(id); save(); renderCmp(); }
+$("cmp-add").onchange=e=>{ const id=+e.target.value; if(e.target.value!==""&&!cmp.includes(id)&&cmp.length<4){touched=true; cmp.push(id); save(); renderCmp();} e.target.value=""; };
+document.addEventListener("click",e=>{ const b=e.target.closest(".cmp-btn"); if(b) toggleCmp(+b.dataset.id); const x=e.target.closest("[data-rm]"); if(x) toggleCmp(+x.dataset.rm); });
+function syncCmpButtons(){ document.querySelectorAll(".cmp-btn").forEach(b=>{ const on=cmp.includes(+b.dataset.id); b.textContent=on?"✓ Comparing":"+ Compare"; b.classList.toggle("on",on); b.disabled=!on&&cmp.length>=4; }); }
+function renderCmp(){
+  $("chips").innerHTML=cmp.map(id=>`<span class="chip">${esc(inst[id].name)}<button data-rm="${id}" aria-label="Remove ${esc(inst[id].name)}">×</button></span>`).join("");
+  $("cmp-add").disabled=cmp.length>=4;
+  if(!cmp.length){ $("cmp-out").innerHTML=`<p class="empty">Choose institutions above, or press “+ Compare” on the map or in the list.</p>`; }
+  else{
+    const D=cmp.map(i=>inst[i]);
+    const rows=[["Location",D.map(d=>d.city+", "+d.state)],...fields(D[0]).map((_,k)=>[fields(D[0])[k][0],D.map(d=>fields(d)[k][1])]),["Policy source",D.map(d=>d.source||NC)],["Last verified",D.map(verified)]];
+    const body=rows.map(([k,vals],ri)=>{ const diff=ri>0&&k!=="Policy source"&&k!=="Last verified"&&new Set(vals).size>1&&vals.some(v=>v!==NC);
+      return `<tr class="${diff?"diff":""}"><th scope="row">${esc(k)}</th>${vals.map(v=>`<td class="${v===NC?"nc":""}">${k==="Policy source"&&v!==NC?`<a href="${esc(v)}" target="_blank" rel="noopener">Official page ↗</a>`:esc(v)}</td>`).join("")}</tr>`; }).join("");
+    $("cmp-out").innerHTML=`<div class="table-box"><table><thead><tr><th></th>${D.map(d=>`<th scope="col">${esc(d.name)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+  $("tray").hidden=!touched||cmp.length<2; $("tray-txt").textContent=`${cmp.length} institutions selected for comparison`;
+  syncCmpButtons();
+}
+$("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("mail").textContent); $("copy").textContent="Copied"; }catch(e){ const r=document.createRange(); r.selectNodeContents($("mail")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("copy").textContent="Selected"; } setTimeout(()=>$("copy").textContent="Copy",1600); };
+// hide tray when compare section visible
+new IntersectionObserver(es=>es.forEach(en=>{ if(touched&&cmp.length>=2) $("tray").hidden=en.isIntersecting; }),{threshold:.15}).observe($("compare"));
+
+$("st-inst").textContent=inst.length; $("st-draft").textContent=inst.filter(d=>d.status==="drafted").length;
+applyVB(); renderList(); renderCmp();
+})();
+</script>
+
+</body>
+</html>
