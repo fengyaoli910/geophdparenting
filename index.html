@@ -178,10 +178,6 @@ td.nc{color:var(--ink-2);font-style:italic}
 .talk-list li{display:grid;gap:.15rem;border-left:3px solid var(--accent);padding-left:.7rem}
 .talk-list b{font-size:.85rem;color:var(--accent)}
 .talk-list span{font-size:.92rem;color:var(--ink-2)}
-.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1rem}
-.posters figure{margin:0}
-.posters img{display:block;width:100%;height:auto;border-radius:var(--radius)}
-.posters figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.35rem}
 footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--ink-2);font-size:.85rem}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -197,10 +193,10 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
   <div class="stats">
     <div class="stat"><b id="st-inst">147</b><span>institutions on the map</span></div>
     <div class="stat"><b id="st-draft">20</b><span>with policies drafted from source</span></div>
-    <div class="stat"><b id="st-linked">39</b><span>with a policy link found, details pending</span></div>
+    <div class="stat"><b id="st-linked">82</b><span>with unclear or no graduate parental policy</span></div>
     <div class="stat"><b id="st-ver">0</b><span>verified so far</span></div>
   </div>
-  <p class="note"><b>Beta status.</b> Policies for 20 institutions have been drafted from their official pages and are waiting for verification. Another <span id="n-linked">39</span> have a link to their policies or student-parent resources, but the details have not been collected or verified yet. All other institutions read <i>Not collected yet</i>. Nothing is estimated or copied from a similar school. Where a policy can't be found, the entry will say <i>Not stated</i>.</p>
+  <p class="note"><b>Beta status.</b> Policies for all <span id="n-drafted">147</span> institutions have been drafted from their official pages and are waiting for verification. Lactation space and fieldwork details have not been collected yet. Nothing is estimated or copied from a similar school. Where a policy can't be found, the entry will say <i>Not stated</i>.</p>
 </header>
 
 <main>
@@ -223,7 +219,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
       <div id="card" hidden></div>
       <div class="legend">
         <span><i class="lg-long"></i>12+ weeks or a full term of paid leave</span>
-        <span><i class="lg-short"></i>6–8 weeks</span>
+        <span><i class="lg-short"></i>Under 12 weeks</span>
         <span><i class="lg-unclear"></i>Unclear or no university-wide policy</span>
         <span><i class="lg-none"></i>Not collected yet</span>
       </div>
@@ -280,10 +276,6 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
       </ul>
     </div>
   </div>
-  <div class="posters">
-    <figure><img src="img/agu24-poster.jpg" alt="Fengyao Li standing next to her AGU24 poster" loading="lazy" width="1400" height="1050"><figcaption>AGU24 poster</figcaption></figure>
-    <figure><img src="img/agu25-poster.jpg" alt="Fengyao Li standing next to her AGU25 poster" loading="lazy" width="1400" height="1050"><figcaption>AGU25 poster</figcaption></figure>
-  </div>
 </section>
 
 <section id="about" class="wrap">
@@ -309,7 +301,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
 const ABBR={"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY","Puerto Rico":"PR"};
 const SMALL=["New Hampshire","Vermont","Massachusetts","Rhode Island","Connecticut","New Jersey","Delaware","Maryland","District of Columbia","Puerto Rico"];
 const NC="Not collected yet";
-const LEAVE={long:"12+ weeks or a full term",short:"6–8 weeks",unclear:"Unclear or no university-wide policy"};
+const LEAVE={long:"12+ weeks or a full term",short:"Under 12 weeks",unclear:"Unclear or no university-wide policy"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 const NS="http://www.w3.org/2000/svg";
@@ -497,7 +489,7 @@ $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("mail").
 // hide tray when compare section visible
 new IntersectionObserver(es=>es.forEach(en=>{ if(touched&&cmp.length>=2) $("tray").hidden=en.isIntersecting; }),{threshold:.15}).observe($("compare"));
 
-$("st-inst").textContent=inst.length; $("n-linked").textContent=inst.filter(d=>d.status==="linked").length; $("st-draft").textContent=inst.filter(d=>d.status==="drafted").length; $("st-linked").textContent=inst.filter(d=>d.status==="linked").length;
+$("st-inst").textContent=inst.length; $("n-drafted").textContent=inst.filter(d=>d.status==="drafted").length; $("st-draft").textContent=inst.filter(d=>d.status==="drafted").length; $("st-linked").textContent=inst.filter(d=>d.status==="drafted"&&d.tier==="unclear").length;
 applyVB(); renderList(); renderCmp();
 })();
 </script>
