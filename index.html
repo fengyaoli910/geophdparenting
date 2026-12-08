@@ -197,10 +197,10 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
   <div class="stats">
     <div class="stat"><b id="st-inst">147</b><span>institutions on the map</span></div>
     <div class="stat"><b id="st-draft">20</b><span>with policies drafted from source</span></div>
+    <div class="stat"><b id="st-linked">39</b><span>with a policy link found, details pending</span></div>
     <div class="stat"><b id="st-ver">0</b><span>verified so far</span></div>
-    <div class="stat"><b>6</b><span>policy categories per institution</span></div>
   </div>
-  <p class="note"><b>Beta status.</b> Policies for 20 institutions have been drafted from their official pages and are waiting for verification. Another <span id="n-linked">20</span> have a link to their policies or student-parent resources, but the details have not been collected or verified yet. All other institutions read <i>Not collected yet</i>. Nothing is estimated or copied from a similar school. Where a policy can't be found, the entry will say <i>Not stated</i>.</p>
+  <p class="note"><b>Beta status.</b> Policies for 20 institutions have been drafted from their official pages and are waiting for verification. Another <span id="n-linked">39</span> have a link to their policies or student-parent resources, but the details have not been collected or verified yet. All other institutions read <i>Not collected yet</i>. Nothing is estimated or copied from a similar school. Where a policy can't be found, the entry will say <i>Not stated</i>.</p>
 </header>
 
 <main>
@@ -271,9 +271,10 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 5rem;color:var(--in
   <div class="me">
     <div class="person lead"><div class="av" aria-hidden="true">FL</div><div><h3>Fengyao Li</h3><div class="role">Project lead</div><p>PhD Candidate, Earth &amp; Environmental Sciences, Boston College</p><p><a href="mailto:lidcc@bc.edu">lidcc@bc.edu</a></p></div></div>
     <div class="talks">
-      <h3>Presented at AGU</h3>
+      <h3>Presentations &amp; awards</h3>
       <ul class="talk-list">
         <li><b>AGU26 · Oral presentation</b><span>Building a Supportive Scientific Community: Pregnancy and Parenting Experiences in Geoscience Doctoral Education</span></li>
+        <li><b>GWIS 2026 · Lightning talk · 1st place</b><span>Exploring the Experiences of Pregnancy and Parenting on Female Doctoral Students in Geosciences: Challenges, Support, and Policy Development<br><small>Graduate Women in Science 105th Annual Conference, South Dakota, June 2026</small></span></li>
         <li><b>AGU25 · Poster</b><span>Exploring the Experiences of Pregnancy and Parenting on Female Doctoral Students in Geosciences: Challenges, Support, and Policy Development</span></li>
         <li><b>AGU24 · Poster</b><span>Exploring the Experiences of Pregnancy and Parenting on Female Doctoral Students in Geosciences: Challenges, Support, and Policy Development</span></li>
       </ul>
@@ -496,7 +497,7 @@ $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("mail").
 // hide tray when compare section visible
 new IntersectionObserver(es=>es.forEach(en=>{ if(touched&&cmp.length>=2) $("tray").hidden=en.isIntersecting; }),{threshold:.15}).observe($("compare"));
 
-$("st-inst").textContent=inst.length; $("n-linked").textContent=inst.filter(d=>d.status==="linked").length; $("st-draft").textContent=inst.filter(d=>d.status==="drafted").length;
+$("st-inst").textContent=inst.length; $("n-linked").textContent=inst.filter(d=>d.status==="linked").length; $("st-draft").textContent=inst.filter(d=>d.status==="drafted").length; $("st-linked").textContent=inst.filter(d=>d.status==="linked").length;
 applyVB(); renderList(); renderCmp();
 })();
 </script>
